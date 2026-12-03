@@ -1,7 +1,4 @@
-const RAW_API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1").replace(
-  /\/$/,
-  "",
-);
+const API_PREFIX = "/api/v1";
 
 const ACCESS_TOKEN_KEY = "accessToken";
 const REFRESH_TOKEN_KEY = "refreshToken";
@@ -30,10 +27,9 @@ export function clearAuthTokens() {
 
 function buildUrl(path) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  if (RAW_API_URL.endsWith("/api/v1") && normalizedPath.startsWith("/api/v1/")) {
-    return `${RAW_API_URL}${normalizedPath.slice("/api/v1".length)}`;
-  }
-  return `${RAW_API_URL}${normalizedPath}`;
+  return normalizedPath.startsWith(`${API_PREFIX}/`)
+    ? normalizedPath
+    : `${API_PREFIX}${normalizedPath}`;
 }
 
 export class ApiError extends Error {

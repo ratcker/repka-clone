@@ -1,6 +1,7 @@
 """Security utilities: password hashing and JWT token handling."""
 
 from datetime import UTC, datetime, timedelta
+from threading import Lock
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -11,6 +12,8 @@ from argon2.exceptions import Argon2Error, VerifyMismatchError
 from app.core.config import settings
 
 _hasher = PasswordHasher()
+# Один вызов Argon2 использует 64 МиБ. Ограничиваем параллельное хеширование.
+_password_lock = Lock()
 # Заранее посчитанный хеш для выравнивания времени ответа при входе несуществующего пользователя
 DUMMY_PASSWORD_HASH = _hasher.hash("mentorproof-dummy-password-for-timing-protection")
 
@@ -20,13 +23,15 @@ TOKEN_TYPE = "Bearer"
 
 def hash_password(password: str) -> str:
     """Хеширование пароля с использованием Argon2."""
-    return _hasher.hash(password)
+    with _password_lock:
+        return _hasher.hash(password)
 
 
 def verify_password(password: str, hashed_password: str) -> bool:
     """Проверка совпадения сырого пароля с сохранённым хешем."""
     try:
-        return _hasher.verify(hashed_password, password)
+        with _password_lock:
+            return _hasher.verify(hashed_password, password)
     except (VerifyMismatchError, Argon2Error):
         return False
 

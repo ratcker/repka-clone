@@ -1,7 +1,7 @@
 import asyncio
 from logging.config import fileConfig
 
-from sqlalchemy import pool
+from sqlalchemy import pool, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from alembic import context
@@ -53,7 +53,9 @@ async def run_async_migrations() -> None:
     )
 
     try:
-        async with connectable.connect() as connection:
+        async with connectable.begin() as connection:
+            # Сериализуем миграции при одновременном запуске нескольких контейнеров.
+            await connection.execute(text("SELECT pg_advisory_xact_lock(6312992938767878896)"))
             await connection.run_sync(do_run_migrations)
     finally:
         await connectable.dispose()

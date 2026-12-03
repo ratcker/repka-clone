@@ -31,11 +31,21 @@ class Settings(BaseSettings):
         "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
     )
 
-    POSTGRES_USER: str | None = None
-    POSTGRES_PASSWORD: str | None = None
-    POSTGRES_HOST: str = "localhost"
-    POSTGRES_PORT: int = Field(default=5432, ge=1, le=65535)
-    POSTGRES_DB: str | None = None
+    POSTGRES_USER: str | None = Field(
+        default=None, validation_alias=AliasChoices("POSTGRES_USER", "DB_USER")
+    )
+    POSTGRES_PASSWORD: str | None = Field(
+        default=None, validation_alias=AliasChoices("POSTGRES_PASSWORD", "DB_PASSWORD")
+    )
+    POSTGRES_HOST: str = Field(
+        default="localhost", validation_alias=AliasChoices("POSTGRES_HOST", "DB_HOST")
+    )
+    POSTGRES_PORT: int = Field(
+        default=5432, ge=1, le=65535, validation_alias=AliasChoices("POSTGRES_PORT", "DB_PORT")
+    )
+    POSTGRES_DB: str | None = Field(
+        default=None, validation_alias=AliasChoices("POSTGRES_DB", "DB_NAME")
+    )
 
     DATABASE_URL: str | None = None
 
@@ -65,8 +75,8 @@ class Settings(BaseSettings):
             [self.POSTGRES_USER, self.POSTGRES_PASSWORD, self.POSTGRES_DB]
         ):
             raise ValueError(
-                "Необходимо задать в .env либо DATABASE_URL, либо "
-                "POSTGRES_USER, POSTGRES_PASSWORD и POSTGRES_DB."
+                "Необходимо задать DATABASE_URL, DB_USER/DB_PASSWORD/DB_NAME "
+                "или POSTGRES_USER/POSTGRES_PASSWORD/POSTGRES_DB."
             )
         return self
 

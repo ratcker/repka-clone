@@ -59,7 +59,7 @@ function jsonResponse(data, status = 200) {
 
 function installApiMock() {
   return vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
-    const url = new URL(String(input));
+    const url = new URL(String(input), window.location.origin);
 
     if (url.pathname.endsWith("/categories")) {
       return jsonResponse(categories);
@@ -123,7 +123,7 @@ describe("MainPage", () => {
     expect(await screen.findByText(firstPagePosts[1].title)).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText(firstPagePosts[0].title)).not.toBeInTheDocument());
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      expect.stringContaining("categoryId=cat-programming"),
+      expect.stringMatching(/^\/api\/v1\/posts\?.*categoryId=cat-programming/),
       expect.any(Object),
     );
   });

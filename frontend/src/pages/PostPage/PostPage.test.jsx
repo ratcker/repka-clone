@@ -19,7 +19,7 @@ function response(data, status = 200) {
 describe("PostPage", () => {
   it("загружает реальную публикацию и комментарии через API", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
-      const path = new URL(String(input)).pathname;
+      const path = new URL(String(input), window.location.origin).pathname;
       if (path.endsWith("/posts/post-1")) {
         return response({
           id: "post-1",

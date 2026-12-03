@@ -6,7 +6,7 @@ venv/
 .ruff_cache/
 *.egg-info/
 Dockerfile
-.env
-.env.*
+**/.env
+**/.env.*
 .git/
 .gitignore

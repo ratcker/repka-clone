@@ -27,13 +27,19 @@ services:
       args:
         INSTALL_DEV: "true"
     container_name: mentorproof-backend
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     env_file:
       - ../.env
     environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mentorproof}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mentorproof}
+      POSTGRES_DB: ${POSTGRES_DB:-mentorproof}
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
-      # Собираем URL из переменных окружения, чтобы не дублировать пароль.
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-mentorproof}:${POSTGRES_PASSWORD:-mentorproof}@db:5432/${POSTGRES_DB:-mentorproof}
+      DATABASE_URL: ""
+      RUFF_CACHE_DIR: /tmp/ruff_cache
+      MYPY_CACHE_DIR: /tmp/mypy_cache
+      PYTEST_ADDOPTS: "-o cache_dir=/tmp/pytest_cache"
     volumes:
       - ../backend/app:/app/app
       - ../backend/alembic:/app/alembic
@@ -73,10 +79,10 @@ services:
       dockerfile: Dockerfile.dev
     container_name: mentorproof-frontend
     environment:
-      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+      API_PROXY_TARGET: http://backend:8000
     volumes:
       - ../frontend:/app
-      - frontend_node_modules:/app/node_modules
+      - frontend_dev_node_modules:/app/node_modules
     ports:
       - "${FRONTEND_PORT:-5173}:5173"
     depends_on:
@@ -92,4 +98,4 @@ services:
 
 volumes:
   pg_data:
-  frontend_node_modules:
+  frontend_dev_node_modules:

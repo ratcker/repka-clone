@@ -34,7 +34,15 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 
-app = FastAPI(title="MentorProof API", lifespan=lifespan)
+docs_prefix = "/api" if settings.APP_ENV == "prod" else ""
+app = FastAPI(
+    title="MentorProof API",
+    lifespan=lifespan,
+    docs_url=f"{docs_prefix}/docs",
+    redoc_url=f"{docs_prefix}/redoc",
+    openapi_url=f"{docs_prefix}/openapi.json",
+    swagger_ui_oauth2_redirect_url=f"{docs_prefix}/docs/oauth2-redirect",
+)
 
 # Настройка CORS для разрешения кросс-доменных запросов с фронтенда
 app.add_middleware(

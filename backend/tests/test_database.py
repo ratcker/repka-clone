@@ -36,6 +36,23 @@ def test_settings_converts_sync_url_to_asyncpg():
     assert cfg.ASYNC_DATABASE_URL == "postgresql+asyncpg://u:p@localhost:5432/mydb"
 
 
+def test_settings_accepts_openpage_database_environment(monkeypatch):
+    for name in ("USER", "PASSWORD", "HOST", "PORT", "DB"):
+        monkeypatch.delenv(f"POSTGRES_{name}", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("DB_HOST", "postgresql")
+    monkeypatch.setenv("DB_PORT", "5432")
+    monkeypatch.setenv("DB_NAME", "app")
+    monkeypatch.setenv("DB_USER", "app")
+    monkeypatch.setenv("DB_PASSWORD", "test@p:a/ss")
+
+    cfg = Settings(_env_file=None)
+
+    assert (
+        cfg.ASYNC_DATABASE_URL == "postgresql+asyncpg://app:test%40p%3Aa%2Fss@postgresql:5432/app"
+    )
+
+
 def test_settings_raises_when_credentials_missing():
     """Проверка ошибки валидации, если не заданы ни DATABASE_URL, ни POSTGRES_*."""
     with pytest.raises(ValidationError):
