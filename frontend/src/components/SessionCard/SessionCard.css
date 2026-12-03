@@ -1,0 +1,84 @@
+.lesson-card {
+  padding: 16px;
+  border: 1px solid #dce5d9;
+  border-radius: 7px;
+  background: #fffefa;
+  box-shadow: 0 2px 7px rgba(30, 52, 39, 0.035);
+}
+
+.lesson-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.lesson-card__status {
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+.lesson-card__status--proposed { color: #8a641b; background: #f7eddc; }
+.lesson-card__status--agreed { color: #39647d; background: #e6f0f5; }
+.lesson-card__status--in_progress { color: #fff; background: var(--brand); }
+.lesson-card__status--completed { color: #426c55; background: var(--green-soft); }
+.lesson-card__status--under_review { color: #754d87; background: #f1eafa; }
+.lesson-card__status--cancelled,
+.lesson-card__status--rejected { color: #7d6f68; background: #eeeae7; }
+
+.lesson-card h2 {
+  margin: 13px 0 5px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.lesson-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.lesson-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.lesson-card__actions button {
+  min-height: 35px;
+  padding: 0 12px;
+  border: 1px solid #dfb83c;
+  border-radius: 6px;
+  color: #29362d;
+  background: var(--accent);
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.lesson-card__actions button.quiet,
+.lesson-card__actions a.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 0 12px;
+  border: 1px solid #cbd9ca;
+  border-radius: 6px;
+  color: var(--brand);
+  background: #fffefa;
+  font-size: 10px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .lesson-card__actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}

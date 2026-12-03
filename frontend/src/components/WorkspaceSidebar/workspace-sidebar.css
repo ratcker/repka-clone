@@ -1,0 +1,132 @@
+.workspace-sidebar {
+  --sidebar-bg: #edf2e8;
+  --sidebar-ink: #29483a;
+  --sidebar-muted: #647168;
+  --sidebar-active: #173e2d;
+
+  height: 100%;
+  min-height: 0;
+  position: static;
+  width: 220px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 16px 18px;
+  border-right: 1px solid #d5dfd0;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-ink);
+}
+
+.workspace-sidebar__label {
+  margin: 0 0 12px;
+  color: var(--sidebar-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.workspace-sidebar__nav {
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-sidebar__link,
+.workspace-sidebar__help {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 7px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.workspace-sidebar__link:hover,
+.workspace-sidebar__help:hover {
+  background: rgba(23, 62, 45, 0.07);
+}
+
+.workspace-sidebar__link:focus-visible,
+.workspace-sidebar__help:focus-visible {
+  outline: 2px solid var(--sidebar-active);
+  outline-offset: 2px;
+}
+
+.workspace-sidebar__link--active {
+  background: var(--sidebar-active);
+  color: #fff;
+  font-weight: 650;
+}
+
+.workspace-sidebar__link--active:hover {
+  background: var(--sidebar-active);
+}
+
+.workspace-sidebar__icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.workspace-sidebar__badge {
+  margin-left: auto;
+  color: var(--sidebar-muted);
+  font-size: 11px;
+}
+
+.workspace-sidebar__link--active .workspace-sidebar__badge {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.workspace-sidebar__hubs-label {
+  margin-top: 30px;
+}
+
+.workspace-sidebar__hash {
+  width: 17px;
+  flex: none;
+  color: var(--sidebar-muted);
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+.workspace-sidebar__footer {
+  display: grid;
+  gap: 9px;
+  color: var(--sidebar-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.workspace-sidebar__footer p {
+  margin: 0;
+}
+
+.workspace-sidebar__footer > span {
+  font-size: 9px;
+}
+
+.workspace-sidebar__help {
+  width: fit-content;
+  min-height: 30px;
+  padding-inline: 3px;
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .workspace-sidebar {
+    display: none;
+  }
+}

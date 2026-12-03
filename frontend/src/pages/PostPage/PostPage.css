@@ -1,0 +1,627 @@
+/* Основная страница */
+
+.post-page {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--ink);
+}
+
+
+/* Основная сетка */
+
+.post-page__layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr) 250px;
+  align-items: start;
+  gap: 28px;
+
+  min-height: calc(100vh - 62px);
+  padding-right: 28px;
+}
+
+
+/* Центральная область */
+
+.post-page__main {
+  width: 100%;
+  max-width: 850px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 25px 0 55px;
+}
+
+
+/* Хлебные крошки */
+
+.post-page__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin-bottom: 22px;
+
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.post-page__breadcrumbs a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.post-page__breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+
+/* Карточка публикации */
+
+.post-page__post {
+  padding: 0 0 23px;
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* Теги */
+
+.post-page__tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.post-page__tag {
+  padding: 5px 8px;
+  border-radius: 4px;
+
+  color: var(--green);
+  background: var(--green-soft);
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+
+/* Заголовок */
+
+.post-page__post h1 {
+  margin: 0 0 15px;
+
+  color: var(--ink);
+
+  font-size: clamp(22px, 2.2vw, 29px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+
+
+/* Автор публикации */
+
+.post-page__author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.post-page__author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-page__author-info a {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.post-page__author-info a:hover {
+  text-decoration: underline;
+}
+
+.post-page__author-info span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+
+/* Полный текст публикации */
+
+.post-page__content {
+  margin: 0 0 20px;
+
+  color: var(--text);
+
+  font-size: 12px;
+  line-height: 1.75;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* Кнопки */
+
+.post-page__post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.post-page__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 35px;
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.post-page__button:hover {
+  transform: translateY(-1px);
+}
+
+.post-page__button--yellow {
+  color: #493b0b;
+  background: var(--accent);
+}
+
+.post-page__button--yellow:hover {
+  background: var(--accent-dark);
+}
+
+.post-page__button--outline {
+  border-color: var(--line);
+  color: var(--brand);
+  background: var(--surface);
+}
+
+.post-page__button--outline:hover {
+  border-color: var(--brand);
+}
+
+
+/* Обсуждение */
+
+.post-page__comments {
+  padding: 22px 0 15px;
+}
+
+.post-page__comments-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+}
+
+.post-page__section-kicker {
+  margin: 0 0 6px;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.post-page__comments-heading h2 {
+  margin: 0;
+
+  color: var(--ink);
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.post-page__comment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-page__empty {
+  padding: 25px 0;
+
+  color: var(--text-muted);
+
+  font-size: 11px;
+  text-align: center;
+}
+
+.post-page__error {
+  margin: 12px 0;
+  padding: 10px 12px;
+
+  border: 1px solid #e5c2b8;
+  border-radius: 6px;
+
+  color: #914d3b;
+  background: #fff4ef;
+
+  font-size: 11px;
+}
+
+
+/* Форма ответа */
+
+.post-page__reply {
+  margin-top: 16px;
+  padding: 17px 0 0;
+
+  border-top: 1px solid var(--line);
+}
+
+.post-page__reply h2 {
+  margin: 0 0 13px;
+
+  color: var(--brand);
+
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.post-page__reply form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-page__reply textarea {
+  display: block;
+  width: 100%;
+  min-height: 105px;
+  padding: 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 7px;
+
+  outline: none;
+  resize: vertical;
+
+  color: var(--ink);
+  background: var(--surface);
+
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.6;
+
+  transition: border-color 0.15s;
+}
+
+.post-page__reply textarea:focus {
+  border-color: var(--brand);
+}
+
+.post-page__reply textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.post-page__reply-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-page__reply-footer span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.post-page__reply-footer button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* Ответ конкретному комментарию */
+
+.post-page__reply-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 9px 11px;
+
+  border-radius: 5px;
+  background: var(--brand-soft);
+
+  color: var(--text);
+  font-size: 10px;
+}
+
+.post-page__reply-target button {
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+
+/* Подсказка для гостей */
+
+.post-page__guest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  padding: 15px;
+
+  border: 1px solid var(--line);
+  border-radius: 7px;
+
+  background: var(--surface);
+
+  font-size: 10px;
+}
+
+.post-page__guest p {
+  flex-basis: 100%;
+  margin: 0 0 5px;
+  color: var(--text);
+}
+
+.post-page__guest a {
+  color: var(--brand);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.post-page__guest a:hover {
+  text-decoration: underline;
+}
+
+.post-page__guest span {
+  color: var(--text-muted);
+}
+
+
+/* Правая панель */
+
+.post-page__right {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  padding-top: 42px;
+}
+
+.post-page__side-card {
+  padding: 15px;
+
+  border-radius: 9px;
+  background: var(--brand-soft);
+}
+
+.post-page__offer {
+  background: #e8efe0;
+}
+
+.post-page__side-icon {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--brand);
+
+  font-size: 20px;
+}
+
+.post-page__side-card h3 {
+  margin: 0 0 9px;
+
+  color: var(--brand);
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.post-page__side-card p {
+  margin: 0 0 12px;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.post-page__side-card .post-page__button {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.post-page__side-card small {
+  display: block;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+
+/* Дополнительная информация */
+
+.post-page__related {
+  padding: 0 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-page__related h3 {
+  margin: 0 0 10px;
+
+  color: var(--brand);
+
+  font-size: 12px;
+}
+
+.post-page__related a {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  text-decoration: none;
+}
+
+.post-page__related a:hover {
+  color: var(--brand);
+}
+
+
+/* Жалоба */
+
+.post-page__report {
+  padding: 4px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--text-muted);
+
+  font-family: inherit;
+  font-size: 10px;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+
+/* Загрузка и отсутствие публикации */
+
+.post-page__loading,
+.post-page__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 60vh;
+  padding: 25px;
+
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.post-page__missing h1 {
+  color: var(--brand);
+  font-size: 23px;
+}
+
+.post-page__missing p {
+  font-size: 12px;
+}
+
+.post-page__missing a {
+  color: var(--brand);
+}
+
+
+/* Уведомление */
+
+.post-page__toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 12px 16px;
+
+  border: 1px solid var(--line);
+  border-radius: 7px;
+
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  color: var(--brand);
+  font-size: 11px;
+}
+
+.post-page__toast button {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1150px) {
+  .post-page__layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+    padding-right: 20px;
+    gap: 20px;
+  }
+
+  .post-page__right {
+    display: none;
+  }
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 700px) {
+  .post-page__layout {
+    display: block;
+    padding: 0 16px;
+  }
+
+  .post-page__layout > .workspace-sidebar {
+    display: none;
+  }
+
+  .post-page__main {
+    padding-top: 20px;
+  }
+
+  .post-page__post h1 {
+    font-size: 23px;
+  }
+
+  .post-page__post-actions {
+    flex-direction: column;
+  }
+
+  .post-page__post-actions .post-page__button {
+    width: 100%;
+  }
+
+  .post-page__guest {
+    align-items: center;
+  }
+}

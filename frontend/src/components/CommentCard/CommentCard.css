@@ -1,0 +1,136 @@
+.comment-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.comment-card--reply {
+  margin-left: 38px;
+  padding-left: 13px;
+  border-left: 2px solid var(--line);
+}
+
+.comment-card__avatar {
+  flex: 0 0 auto;
+}
+
+.comment-card__avatar-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.comment-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.comment-card__meta strong,
+.comment-card__meta strong a {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.comment-card__meta strong a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.comment-card__meta time {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.comment-card__text {
+  margin: 8px 0 11px;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-card__deleted {
+  margin: 8px 0 11px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.comment-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.comment-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.comment-card__action:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.comment-card__action.active {
+  border-color: #d5ae35;
+  color: #72540d;
+  background: #f9f0d6;
+}
+
+.comment-card__turnip {
+  filter: grayscale(40%);
+  opacity: 0.85;
+  transition: transform 0.15s, filter 0.15s, opacity 0.15s;
+}
+
+.comment-card__reaction:hover .comment-card__turnip,
+.comment-card__reaction.active .comment-card__turnip {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.comment-card__action span {
+  color: var(--ink);
+}
+
+.comment-card__delete:hover {
+  border-color: #c47b69;
+  color: #a34e3b;
+}
+
+@media (max-width: 600px) {
+  .comment-card--reply {
+    margin-left: 12px;
+  }
+
+  .comment-card__meta {
+    gap: 5px;
+  }
+}

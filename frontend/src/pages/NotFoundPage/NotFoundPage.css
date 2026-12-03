@@ -1,0 +1,12 @@
+.not-found-page { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 32px; color: var(--ink); text-align: center; background: var(--page-bg); }
+.not-found-page::before { position: absolute; z-index: -3; inset: 0; content: ""; opacity: .48; background-image: linear-gradient(rgba(84, 120, 85, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(84, 120, 85, .08) 1px, transparent 1px); background-size: 34px 34px; }
+.not-found-page__glow { position: absolute; z-index: -2; width: min(720px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(230, 194, 74, .32), rgba(230, 194, 74, 0) 67%); transform: translateY(4%); }
+.not-found-page__background-logo { position: absolute; z-index: -1; top: 50%; left: 50%; width: min(580px, 76vw) !important; height: auto !important; opacity: .2; filter: saturate(.9) sepia(.12); transform: translate(-50%, -50%); pointer-events: none; user-select: none; }
+.not-found-page__content { width: min(1120px, 100%); display: grid; justify-items: center; padding: 25px; }
+.not-found-page__code { margin: 0 0 12px; color: var(--brand); font-size: 16px; font-weight: 800; letter-spacing: .13em; }
+.not-found-page h1 { max-width: none; margin: 0; font-size: clamp(34px, 5.2vw, 58px); font-weight: 680; line-height: 1.04; letter-spacing: -.06em; white-space: nowrap; }
+.not-found-page__description { max-width: 440px; margin-top: 20px; color: var(--text-muted); font-size: 13px; line-height: 1.65; }
+.not-found-page__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 28px; }.not-found-page__actions a { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid #dfb83c; border-radius: 6px; color: #29362d; background: var(--accent); font-size: 11px; font-weight: 750; text-decoration: none; }.not-found-page__actions .not-found-page__about-link { border-color: #cbd9ca; color: var(--brand); background: #fffefa; }.not-found-page__actions a:hover { filter: brightness(.97); }
+.not-found-page__footer { position: absolute; bottom: 22px; margin: 0; color: var(--text-muted); font-size: 9px; }
+@media (max-width: 760px) { .not-found-page h1 { max-width: 580px; white-space: normal; } }
+@media (max-width: 560px) { .not-found-page { padding: 20px; }.not-found-page__content { padding: 12px; }.not-found-page__description { font-size: 12px; }.not-found-page__background-logo { width: 520px !important; transform: translate(-50%, -50%); } }
